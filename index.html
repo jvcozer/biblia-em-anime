@@ -1,0 +1,114 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Bíblia em anime</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="A Bíblia em anime"><meta property="og:description" content="A vida de Jesus em 8 episódios. Áudio em japonês, legendas em inglês."><meta property="og:image" content="https://jvcozer.github.io/biblia-em-anime/img/capa.jpg"><meta property="og:url" content="https://jvcozer.github.io/biblia-em-anime/"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{background:#0b0c12;color:#fff;font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #ffc46b;outline-offset:3px}
+.capa{position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;padding:0 4vw 72px;overflow:hidden}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 20%}
+.capa:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0c12 0,#0b0c1200 45%),linear-gradient(90deg,#0b0c12e0 0,#0b0c1200 62%)}
+.capa>div{position:relative;z-index:1;max-width:560px}
+h1{font:700 clamp(44px,6.4vw,88px)/1 "Hiragino Mincho ProN","Iowan Old Style",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.fatos{margin:18px 0 10px;font-weight:600}.capa p{font-size:18px;color:#e8e8ee}
+.play{display:inline-flex;align-items:center;gap:12px;margin-top:24px;background:#fff;color:#0b0c12;font-weight:700;font-size:18px;padding:13px 28px 13px 22px;border-radius:5px}
+.play:hover{background:#d9d9df}.play svg{width:22px;height:22px}
+main{padding:8px 4vw 80px}h2{font-size:24px;margin-bottom:18px}
+.lista{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 16px}
+.ep{text-align:left;display:block;width:100%;padding:0;align-self:start}
+.foto{position:relative;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:#1c1e29}
+.foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.foto svg{position:absolute;inset:0;margin:auto;width:54px;height:54px;padding:14px;border-radius:50%;background:#0b0c12b8;border:2px solid #fff;opacity:0;transition:opacity .2s}
+.ep:hover img{transform:scale(1.05)}.ep:hover svg,.ep:focus-visible svg{opacity:1}
+.barra{position:absolute;left:0;right:0;bottom:0;height:5px;background:#ffffff55}.barra i{display:block;height:100%;background:#e8352e}
+.nome{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:17px;margin:12px 0 4px}.nome span:last-child{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ep p{font-size:15px;color:#cfd0da}.visto{color:#ffc46b;font-weight:600;font-size:14px;margin-top:4px;display:block}
+footer{margin-top:52px;font-size:15px;color:#cfd0da}footer a{color:#fff}
+#tela{position:fixed;inset:0;background:#000;z-index:9}#tela.quieto{cursor:none}
+#v{width:100%;height:100%;object-fit:contain;display:block}
+.sobre{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(0deg,#000c 0,#0000 30%,#0000 75%,#000a 100%);transition:opacity .25s;padding:max(16px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+.quieto .sobre{opacity:0;pointer-events:none}
+.sobre button{min-width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}.sobre svg{width:30px;height:30px}
+.topo,.linha{display:flex;align-items:center;gap:10px}.topo b{font-size:18px}
+.meio{align-self:stretch;flex:1}
+.tempo{display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;min-width:0;height:30px;accent-color:#e8352e;cursor:pointer}
+.linha .vao{flex:1}
+#prox{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:130px;background:#fff;color:#0b0c12;border-radius:5px;padding:13px 22px;font-weight:700}
+#aviso{position:absolute;inset:0;margin:auto;width:min(90vw,420px);height:max-content;background:#1c1e29;padding:24px;border-radius:8px;text-align:center}
+#aviso button{background:#fff;color:#0b0c12;font-weight:700;border-radius:5px;padding:10px 20px;margin-top:14px}
+@media(max-width:1000px){.lista{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.capa{min-height:78vh;padding-bottom:40px}.capa img{object-position:42% 0}.capa:after{background:linear-gradient(0deg,#0b0c12 8%,#0b0c1200 75%)}
+.play{width:100%;justify-content:center}.lista{grid-template-columns:1fr;gap:22px}.ep{display:grid;grid-template-columns:42% 1fr;column-gap:14px;align-items:center}.ep p{grid-column:1/-1;margin-top:8px}.nome{flex-direction:column;gap:0;margin:0}.rot{display:none}.sobre{padding-left:14px;padding-right:14px}.linha{gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="casa"><header class="capa"><img src="img/capa.jpg" alt=""><div>
+<h1>A Bíblia em anime</h1><p class="fatos">8 episódios, 3h11 no total</p>
+<p>A vida de Jesus, do anúncio a Zacarias até a ressurreição. Áudio em japonês, legendas em inglês.</p>
+<button class="play" id="cont"></button></div></header>
+<main><h2>Episódios</h2><div class="lista" id="lista"></div>
+<footer>Obra de Ember (@emberclips_ai), feita com Claude Opus 5.6 e Higgsfield. O vídeo toca direto do X. <a href="https://x.com/emberclips_ai/status/2136543010812997968" target="_blank" rel="noreferrer">Ver o post original no X</a></footer></main></div>
+<div id="tela" hidden><video id="v" playsinline preload="auto"></video>
+<div class="sobre"><div class="topo"><button id="volta" aria-label="Voltar aos episódios"></button><b id="tit"></b></div>
+<div class="meio" id="meio"></div>
+<div><div class="tempo"><span id="t0">0:00</span><input type="range" id="pos" min="0" max="1000" step="1" value="0" aria-label="Posição no episódio"><span id="t1"></span></div>
+<div class="linha"><button id="pp" aria-label="Tocar ou pausar"></button><button id="m10" aria-label="Voltar 10 segundos">−10s</button><button id="p10" aria-label="Avançar 10 segundos">+10s</button><span class="vao"></span>
+<button id="qual" aria-label="Trocar qualidade"></button><button id="seg" aria-label="Próximo episódio"></button><button id="cheia" aria-label="Tela cheia"></button></div></div></div>
+<button id="prox" hidden></button>
+<div id="aviso" hidden><p>O vídeo não carregou. Confira sua internet. Se continuar, o vídeo pode ter saído do ar no X.</p><button id="denovo">Tentar de novo</button></div></div>
+<script src="hls.min.js"></script><script>
+const EPS=/*EPS*/[{"n": "A promessa", "s": "O anúncio a Zacarias e a Maria, o nascimento em Belém, os magos, a fuga para o Egito e Jesus menino no templo.", "d": 1101.0}, {"n": "O deserto", "s": "João Batista, o batismo no Jordão, a tentação no deserto, as bodas de Caná e a mulher samaritana no poço.", "d": 873.0}, {"n": "A Galileia", "s": "A rejeição em Nazaré, os pescadores que largam as redes, as primeiras curas e o sermão da montanha.", "d": 1602.0}, {"n": "A tempestade", "s": "A tempestade acalmada, a morte de João Batista, os pães multiplicados, Jesus sobre as águas e a transfiguração.", "d": 1542.0}, {"n": "O caminho para Jerusalém", "s": "O bom samaritano, Marta e Maria, o cego de nascença, o filho pródigo, Lázaro e Zaqueu.", "d": 2175.0}, {"n": "O rei", "s": "A entrada em Jerusalém, os vendilhões expulsos do templo, o acordo de Judas e a última ceia.", "d": 1395.0}, {"n": "A noite", "s": "O Getsêmani, a prisão, a negação de Pedro, o julgamento de Pilatos, a crucificação e o sepultamento.", "d": 1686.0}, {"n": "A manhã", "s": "O túmulo vazio, Maria Madalena, o caminho de Emaús, a dúvida de Tomé e a despedida.", "d": 1082.7}];
+const $=i=>document.getElementById(i),v=$('v');
+const ic=d=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+const PLAY=ic('M6 3.5v17l14-8.5z'),PAUSE=ic('M6 4h4.5v16H6zM13.5 4H18v16h-4.5z');
+$('volta').innerHTML=ic('M11 4.5 3.5 12l7.500 7.500 1.800-1.800L8.400 13.300H21v-2.600H8.400l4.400-4.400z');
+$('seg').innerHTML=ic('M4 4v16l11-8zM17 4h3v16h-3z')+'<span class="rot">Próximo</span>';
+$('cheia').innerHTML=ic('M3 3h7v2.500H5.500V10H3zM14 3h7v7h-2.500V5.500H14zM3 14h2.500v4.500H10V21H3zM18.500 14H21v7h-7v-2.500h4.500z');
+let g={};try{g=JSON.parse(localStorage.biblia||'{}')}catch{}
+g.t=g.t||{};g.v=g.v||{};g.q=g.q||'auto';let hls;
+const salva=()=>{try{localStorage.biblia=JSON.stringify(g)}catch{}};
+const mm=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
+let n=-1,relogio,arrasta=false;
+function casa(){
+ $('lista').innerHTML=EPS.map((e,i)=>{const p=g.v[i]?100:(g.t[i]||0)/e.d*100;
+ return`<button class="ep" data-i="${i}"><div class="foto"><img src="img/ep${i+1}.jpg" alt="" loading="lazy">${PLAY}${p>0?`<div class="barra"><i style="width:${p}%"></i></div>`:''}</div><div><div class="nome"><span>${i+1}. ${e.n}</span><span>${Math.round(e.d/60)} min</span></div>${g.v[i]?'<span class="visto">Assistido</span>':''}</div><p>${e.s}</p></button>`}).join('');
+ let i=g.u??0;if(g.v[i])i=EPS.findIndex((_,k)=>!g.v[k]);if(i<0)i=0;
+ $('cont').innerHTML=PLAY+(g.t[i]>5?'Continuar':'Assistir')+' episódio '+(i+1);$('cont').onclick=()=>location.hash='ep'+(i+1);
+}
+$('lista').onclick=e=>{const b=e.target.closest('.ep');if(b)location.hash='ep'+(+b.dataset.i+1)};
+function carrega(t){$('aviso').hidden=true;const u=`ep/${n+1}.m3u8`;solta();v.onloadedmetadata=()=>{if(t)v.currentTime=t};
+ if(window.Hls&&Hls.isSupported()){hls=new Hls({startPosition:t||0,capLevelToPlayerSize:g.q==='auto',maxBufferLength:40});const h=hls;let rec=0;
+  h.on(Hls.Events.MANIFEST_PARSED,()=>{if(g.q!=='auto'){const k=h.levels.findIndex(l=>l.height==g.q);if(k>=0)h.currentLevel=k}v.play().catch(()=>pinta())});
+  h.on(Hls.Events.ERROR,(_,e)=>{if(!e.fatal||h!==hls)return;if(e.type==='mediaError'&&rec++<2)h.recoverMediaError();else $('aviso').hidden=false});
+  h.loadSource(u);h.attachMedia(v)}
+ else{v.src=u;v.play().catch(()=>pinta())}}
+function solta(){if(hls){hls.destroy();hls=null}}
+function abre(i){n=i;g.u=i;salva();document.title=`${i+1}. ${EPS[i].n}`;$('tit').textContent=`${i+1}. ${EPS[i].n}`;$('tela').hidden=false;document.body.style.overflow='hidden';$('casa').inert=true;
+ $('prox').hidden=true;$('seg').hidden=i>=EPS.length-1;rotulo();carrega(g.t[i]||0);mostra()}
+function fecha(){if(n<0)return;guarda();n=-1;v.pause();solta();v.onloadedmetadata=null;v.removeAttribute('src');v.load();if(document.fullscreenElement)document.exitFullscreen();$('tela').hidden=true;$('casa').inert=false;document.body.style.overflow='';document.title='A Bíblia em anime';casa()}
+function guarda(){if(n>=0&&v.readyState>0&&!v.ended&&v.currentTime>0&&!v.seeking){g.t[n]=v.currentTime;salva()}}
+function rota(){const m=/^#ep([1-8])$/.exec(location.hash);if(m){if(n>=0)guarda();abre(m[1]-1)}else{fecha();casa()}}
+function pinta(){$('pp').innerHTML=v.paused?PLAY:PAUSE}
+function mostra(){$('tela').classList.remove('quieto');clearTimeout(relogio);relogio=setTimeout(()=>{if(!v.paused&&!arrasta)$('tela').classList.add('quieto')},3000)}
+const alterna=()=>{v.paused?v.play().catch(()=>{}):v.pause();mostra()},pula=s=>{v.currentTime=Math.min(Math.max(0,v.currentTime+s),(v.duration||1e9)-.5);mostra()};
+const segue=()=>{if(n<EPS.length-1)location.replace('#ep'+(n+2))};
+const rotulo=()=>{$('qual').hidden=!(window.Hls&&Hls.isSupported());$('qual').textContent=g.q==='auto'?'Automática':g.q+'p'};let ult=0;v.ontimeupdate=()=>{if(n<0)return;const d=v.duration||EPS[n].d;if(!arrasta)$('pos').value=v.currentTime/d*1000;$('t0').textContent=mm(v.currentTime);$('t1').textContent=mm(d);
+ if(Math.abs(v.currentTime-ult)>3){ult=v.currentTime;guarda()}
+ const f=n<EPS.length-1&&d-v.currentTime<12;$('prox').hidden=!f;if(f)$('prox').textContent=`Próximo: ${EPS[n+1].n}`};
+v.onplay=v.onpause=()=>{pinta();mostra();guarda()};
+v.onended=()=>{if(n<0)return;g.v[n]=1;g.t[n]=0;if(n<EPS.length-1)g.u=n+1;salva();n<EPS.length-1?segue():location.hash=''};
+v.onerror=()=>{if(n>=0&&v.getAttribute('src'))$('aviso').hidden=false};
+$('denovo').onclick=()=>carrega(g.t[n]||0);
+$('pos').oninput=e=>{arrasta=true;$('t0').textContent=mm(e.target.value/1000*(v.duration||0))};$('pos').onchange=e=>{arrasta=false;v.currentTime=e.target.value/1000*(v.duration||0);mostra()};
+$('volta').onclick=()=>location.hash='';$('pp').onclick=alterna;$('m10').onclick=()=>pula(-10);$('p10').onclick=()=>pula(10);$('seg').onclick=$('prox').onclick=segue;
+$('qual').onclick=()=>{const t=v.currentTime;g.q={auto:'1080','1080':'720','720':'360','360':'auto'}[g.q]||'auto';salva();rotulo();carrega(t);mostra()};
+$('cheia').onclick=()=>{const t=$('tela');if(document.fullscreenElement)document.exitFullscreen();else if(t.requestFullscreen)t.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
+const toque=matchMedia('(hover:none)').matches;
+$('meio').onclick=()=>{toque&&!v.paused?mostra():alterna()};
+$('tela').addEventListener('click',e=>{if($('tela').classList.contains('quieto')){mostra()}});
+$('tela').onmousemove=mostra;
+addEventListener('keydown',e=>{if(n<0||e.metaKey||e.ctrlKey)return;const k=e.key;if(k===' '&&e.target.tagName!=='BUTTON'||k==='k'){e.preventDefault();alterna()}else if(k==='ArrowRight'){e.preventDefault();pula(10)}else if(k==='ArrowLeft'){e.preventDefault();pula(-10)}else if(k==='f')$('cheia').click();else if(k==='Escape'&&!document.fullscreenElement)location.hash=''});
+addEventListener('pagehide',guarda);addEventListener('hashchange',rota);rota();
+</script></body></html>
