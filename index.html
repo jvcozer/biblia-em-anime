@@ -67,7 +67,7 @@ $('volta').innerHTML=ic('M11 4.5 3.5 12l7.500 7.500 1.800-1.800L8.400 13.300H21v
 $('seg').innerHTML=ic('M4 4v16l11-8zM17 4h3v16h-3z')+'<span class="rot">Próximo</span>';
 $('cheia').innerHTML=ic('M3 3h7v2.500H5.500V10H3zM14 3h7v7h-2.500V5.500H14zM3 14h2.500v4.500H10V21H3zM18.500 14H21v7h-7v-2.500h4.500z');
 let g={};try{g=JSON.parse(localStorage.biblia||'{}')}catch{}
-g.t=g.t||{};g.v=g.v||{};g.q=g.q||'auto';let hls;
+g.t=g.t||{};g.v=g.v||{};if(!g.k){g.q='1080';g.k=1}let hls;
 const salva=()=>{try{localStorage.biblia=JSON.stringify(g)}catch{}};
 const mm=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
 let n=-1,relogio,arrasta=false;
@@ -78,9 +78,9 @@ function casa(){
  $('cont').innerHTML=PLAY+(g.t[i]>5?'Continuar':'Assistir')+' episódio '+(i+1);$('cont').onclick=()=>location.hash='ep'+(i+1);
 }
 $('lista').onclick=e=>{const b=e.target.closest('.ep');if(b)location.hash='ep'+(+b.dataset.i+1)};
-function carrega(t){$('aviso').hidden=true;const u=`ep/${n+1}.m3u8`;solta();v.onloadedmetadata=()=>{if(t)v.currentTime=t};
- if(window.Hls&&Hls.isSupported()){hls=new Hls({startPosition:t||0,capLevelToPlayerSize:g.q==='auto',maxBufferLength:40});const h=hls;let rec=0;
-  h.on(Hls.Events.MANIFEST_PARSED,()=>{if(g.q!=='auto'){const k=h.levels.findIndex(l=>l.height==g.q);if(k>=0)h.currentLevel=k}v.play().catch(()=>pinta())});
+function carrega(t){$('aviso').hidden=true;const u=`ep/${n+1}-${{'1080':'max','720':'med'}[g.q]||'auto'}.m3u8`;solta();v.onloadedmetadata=()=>{if(t)v.currentTime=t};
+ if(window.Hls&&Hls.isSupported()){hls=new Hls({startPosition:t||0,startLevel:g.q==='auto'?1:0,maxBufferLength:60});const h=hls;let rec=0;
+  h.on(Hls.Events.MANIFEST_PARSED,()=>{v.play().catch(()=>pinta())});
   h.on(Hls.Events.ERROR,(_,e)=>{if(!e.fatal||h!==hls)return;if(e.type==='mediaError'&&rec++<2)h.recoverMediaError();else $('aviso').hidden=false});
   h.loadSource(u);h.attachMedia(v)}
  else{v.src=u;v.play().catch(()=>pinta())}}
@@ -94,7 +94,7 @@ function pinta(){$('pp').innerHTML=v.paused?PLAY:PAUSE}
 function mostra(){$('tela').classList.remove('quieto');clearTimeout(relogio);relogio=setTimeout(()=>{if(!v.paused&&!arrasta)$('tela').classList.add('quieto')},3000)}
 const alterna=()=>{v.paused?v.play().catch(()=>{}):v.pause();mostra()},pula=s=>{v.currentTime=Math.min(Math.max(0,v.currentTime+s),(v.duration||1e9)-.5);mostra()};
 const segue=()=>{if(n<EPS.length-1)location.replace('#ep'+(n+2))};
-const rotulo=()=>{$('qual').hidden=!(window.Hls&&Hls.isSupported());$('qual').textContent=g.q==='auto'?'Automática':g.q+'p'};let ult=0;v.ontimeupdate=()=>{if(n<0)return;const d=v.duration||EPS[n].d;if(!arrasta)$('pos').value=v.currentTime/d*1000;$('t0').textContent=mm(v.currentTime);$('t1').textContent=mm(d);
+const rotulo=()=>{$('qual').textContent=g.q==='auto'?'Automática':g.q+'p'};let ult=0;v.ontimeupdate=()=>{if(n<0)return;const d=v.duration||EPS[n].d;if(!arrasta)$('pos').value=v.currentTime/d*1000;$('t0').textContent=mm(v.currentTime);$('t1').textContent=mm(d);
  if(Math.abs(v.currentTime-ult)>3){ult=v.currentTime;guarda()}
  const f=n<EPS.length-1&&d-v.currentTime<12;$('prox').hidden=!f;if(f)$('prox').textContent=`Próximo: ${EPS[n+1].n}`};
 v.onplay=v.onpause=()=>{pinta();mostra();guarda()};
@@ -103,7 +103,7 @@ v.onerror=()=>{if(n>=0&&v.getAttribute('src'))$('aviso').hidden=false};
 $('denovo').onclick=()=>carrega(g.t[n]||0);
 $('pos').oninput=e=>{arrasta=true;$('t0').textContent=mm(e.target.value/1000*(v.duration||0))};$('pos').onchange=e=>{arrasta=false;v.currentTime=e.target.value/1000*(v.duration||0);mostra()};
 $('volta').onclick=()=>location.hash='';$('pp').onclick=alterna;$('m10').onclick=()=>pula(-10);$('p10').onclick=()=>pula(10);$('seg').onclick=$('prox').onclick=segue;
-$('qual').onclick=()=>{const t=v.currentTime;g.q={auto:'1080','1080':'720','720':'360','360':'auto'}[g.q]||'auto';salva();rotulo();carrega(t);mostra()};
+$('qual').onclick=()=>{const t=v.currentTime;g.q={'1080':'720','720':'auto',auto:'1080'}[g.q]||'1080';salva();rotulo();carrega(t);mostra()};
 $('cheia').onclick=()=>{const t=$('tela');if(document.fullscreenElement)document.exitFullscreen();else if(t.requestFullscreen)t.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
 const toque=matchMedia('(hover:none)').matches;
 $('meio').onclick=()=>{toque&&!v.paused?mostra():alterna()};
